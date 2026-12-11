@@ -1,4 +1,4 @@
-# @openmangachapter/omc
+# @filipeneves/omc
 
 Read, validate, write, lay out and render **Open Manga Chapter** (`.omc`) files in JavaScript.
 Follows specification 1.0.0. No dependencies, no framework, ES modules, TypeScript types included.
@@ -15,7 +15,7 @@ and reading-progress keys.
 | Node 20+ | yes | with your own measurer | no |
 
 ```sh
-npm install @openmangachapter/omc
+npm install @filipeneves/omc
 ```
 
 - [Open a chapter and draw a page](#open-a-chapter-and-draw-a-page)
@@ -30,7 +30,7 @@ npm install @openmangachapter/omc
 ## Open a chapter and draw a page
 
 ```js
-import { readOmc, loadFonts, renderPageToCanvas, tracksOf } from "@openmangachapter/omc";
+import { readOmc, loadFonts, renderPageToCanvas, tracksOf } from "@filipeneves/omc";
 
 const file = await readOmc(input.files[0]);   // File, Blob, ArrayBuffer or Uint8Array
 await loadFonts(file);                          // embedded fonts, scoped to this file
@@ -71,7 +71,7 @@ show your own message:
 | `invalid` | The writer found errors in the manifest or a missing file, or `file.read()` was given a path that isn't in the archive. |
 
 ```js
-import { OmcError, readOmc } from "@openmangachapter/omc";
+import { OmcError, readOmc } from "@filipeneves/omc";
 
 try {
   const file = await readOmc(blob);
@@ -132,7 +132,7 @@ for (const b of result.bubbles.filter((b) => b.note)) {
 **Tapping a bubble.** Map the pointer to image space and ask which bubble is on top there:
 
 ```js
-import { bubbleAt, toImageSpace } from "@openmangachapter/omc";
+import { bubbleAt, toImageSpace } from "@filipeneves/omc";
 
 canvas.addEventListener("click", (e) => {
   const r = canvas.getBoundingClientRect();
@@ -198,7 +198,7 @@ kuromoji's dictionary is about 18 MB. Instead, you pass one in: any object whose
 
 ```js
 import kuromoji from "kuromoji";
-import { addReadings, needsReadings, renderPageToCanvas } from "@openmangachapter/omc";
+import { addReadings, needsReadings, renderPageToCanvas } from "@filipeneves/omc";
 
 const tokenizer = await new Promise((ok, fail) =>
   kuromoji.builder({ dicPath: "/kuromoji-dict/" }).build((err, t) => (err ? fail(err) : ok(t))),
@@ -226,7 +226,7 @@ Readings the author wrote are never replaced; only the rest of the text is analy
 In a browser it measures text with a canvas. Anywhere else, pass a measurer:
 
 ```js
-import { layoutBubbleText } from "@openmangachapter/omc";
+import { layoutBubbleText } from "@filipeneves/omc";
 
 const layout = layoutBubbleText(bubble, "Senpai... is it really here?", "en", {
   measurer: { measure: (text, cssFont) => myFont.advance(text, cssFont) },
@@ -242,7 +242,7 @@ onto any 2D context whose transform maps image space.
 ## Write a chapter
 
 ```js
-import { writeOmc, validateManifest } from "@openmangachapter/omc";
+import { writeOmc, validateManifest } from "@filipeneves/omc";
 
 validateManifest(manifest);          // [{ level: "error" | "warning", path, message }]
 const { bytes, issues } = writeOmc(manifest, {

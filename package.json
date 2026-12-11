@@ -1,0 +1,53 @@
+{
+  "name": "@openmangachapter/omc",
+  "version": "1.0.0",
+  "description": "Read, validate, write, lay out and render Open Manga Chapter (.omc) files. Specification 1.0.0. No dependencies.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filipeneves/omc-js.git"
+  },
+  "homepage": "https://github.com/filipeneves/omc-js#readme",
+  "bugs": "https://github.com/filipeneves/omc-js/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "omc",
+    "manga",
+    "comics",
+    "scanlation",
+    "typesetting",
+    "zip",
+    "furigana",
+    "e-ink"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3"
+  }
+}

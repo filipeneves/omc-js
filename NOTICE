@@ -1,0 +1,12 @@
+@openmangachapter/omc
+Copyright (c) 2026 Open Manga Chapter contributors. Licensed under the MIT License (see LICENSE).
+
+This package includes data from a third party:
+
+KANJIDIC2
+  The kanji school-grade table in src/kanjiGrades.ts (used for furigana levels) is derived
+  from KANJIDIC2, the property of the Electronic Dictionary Research and Development Group,
+  used in conformance with the Group's licence: Creative Commons Attribution-ShareAlike 4.0.
+  https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
+  https://www.edrdg.org/edrdg/licence.html
+  https://creativecommons.org/licenses/by-sa/4.0/

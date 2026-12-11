@@ -1,5 +1,5 @@
 {
-  "name": "@filipeneves/omc",
+  "name": "@nelen/omc-js",
   "version": "1.0.0",
   "description": "Read, validate, write, lay out and render Open Manga Chapter (.omc) files. Specification 1.0.0. No dependencies.",
   "license": "MIT",
